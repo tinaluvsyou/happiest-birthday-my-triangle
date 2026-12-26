@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Happiest Birthday, Thea and David!</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
@@ -10,6 +11,13 @@
 <style>
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
 }
 
 body {
@@ -17,13 +25,14 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  min-height: 100dvh;
   background: linear-gradient(135deg, #080d25, #111b42, #24245b, #101a3b, #080d25);
   background-size: 400% 400%;
   animation: bgMove 14s ease infinite;
   font-family: Georgia, serif;
-  margin: 0;
   overflow: hidden;
   color: white;
+  touch-action: manipulation;
 }
 
 @keyframes bgMove {
@@ -76,6 +85,7 @@ h1 {
   border-radius: 30px;
   padding: 30px 20px;
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 15px 50px rgba(0,0,0,0.3);
 }
 
@@ -120,6 +130,8 @@ h1 {
   align-items: center;
   cursor: pointer;
   user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
   transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
   box-shadow: 0 5px 18px rgba(0,0,0,0.25);
 }
@@ -604,7 +616,9 @@ h1 {
   top: 50%;
   width: min(860px, 92%);
   max-height: 82vh;
+  max-height: 82dvh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: #f3e8d8;
   border: 1px solid #e3d2bc;
   border-radius: 12px;
@@ -745,10 +759,17 @@ h1 {
     font-size: 16px;
     width: 92%;
     max-height: 82vh;
+    max-height: 82dvh;
   }
 
   .letter-card h2 {
     font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container, .key, .dot {
+    transition-duration: .01ms;
   }
 }
 </style>
@@ -756,7 +777,7 @@ h1 {
 
 <body>
 
-<audio id="backgroundMusic" autoplay loop preload="auto">
+<audio id="backgroundMusic" loop preload="auto">
   <source src="Olivia Dean - Ive Seen It Lyric Video.mp3" type="audio/mpeg">
 </audio>
 
@@ -775,16 +796,16 @@ h1 {
     </div>
 
     <div class="keypad">
-      <div class="key">1</div>
-      <div class="key">2</div>
-      <div class="key">3</div>
-      <div class="key">4</div>
-      <div class="key">5</div>
-      <div class="key">6</div>
-      <div class="key">7</div>
-      <div class="key">8</div>
-      <div class="key">9</div>
-      <div class="key zero">0</div>
+      <button type="button" class="key">1</button>
+      <button type="button" class="key">2</button>
+      <button type="button" class="key">3</button>
+      <button type="button" class="key">4</button>
+      <button type="button" class="key">5</button>
+      <button type="button" class="key">6</button>
+      <button type="button" class="key">7</button>
+      <button type="button" class="key">8</button>
+      <button type="button" class="key">9</button>
+      <button type="button" class="key zero">0</button>
     </div>
 
     <div class="message" id="hint">
@@ -799,7 +820,7 @@ h1 {
 </div>
 
 <div id="loadingScreen">
-  <video id="loadingVideo" autoplay muted playsinline>
+  <video id="loadingVideo" muted playsinline preload="auto">
     <source src="LOADING.mp4" type="video/mp4">
   </video>
 </div>
@@ -809,7 +830,6 @@ h1 {
   <div class="birthday-content" id="birthdayContent">
 
     <div class="candle-wrapper" id="candleWrapper">
-
       <div class="candle">
         <div class="wick"></div>
         <div class="flame" id="flame"></div>
@@ -817,7 +837,6 @@ h1 {
       </div>
 
       <button class="candle-button" id="blowButton" aria-label="Blow out the candle"></button>
-
     </div>
 
     <div class="wish-text" id="wishText"></div>
@@ -831,7 +850,6 @@ h1 {
     <div class="envelope-wrapper">
 
       <div class="envelope" id="envelope">
-
         <div class="envelope-flap"></div>
         <div class="envelope-stamp">SPECIAL DELIVERY</div>
         <div class="envelope-decoration">A letter for you</div>
@@ -839,7 +857,6 @@ h1 {
         <button class="seal-button" id="sealButton" aria-label="Open your letter">
           🎂
         </button>
-
       </div>
 
       <div class="seal-label">
@@ -852,28 +869,12 @@ h1 {
 
       <h2>My Dearest, Althea and David</h2>
 
-      <p>Leche kayo bakit parehas kayo ng birthday?? I feel so left out right neow!! Kidding aside, happiest birthday mga tol! Alam ni'yo, sabi nila may sumpa raw sa mga trio, di'ba? That there's always a duo in it. (Oo, kayo 'yon kasi parehas kayo
-        ng birthday AY?? EME HASHAHSHAHSA) Pero you know, I never experience that with you guys and within the 2 years of friendship
-        that we shared. I always feel welcomed and accepted with the both of you dahil hindi ko nararamdaman na kailangan ko maging
-        ibang tao o magpanggap para maging kaibigan ni'yo. 
-      </p>
+      <p>Leche kayo bakit parehas kayo ng birthday?? I feel so left out right neow!! Kidding aside, happiest birthday mga tol! Alam ni'yo, sabi nila may sumpa raw sa mga trio, di'ba? That there's always a duo in it. (Oo, kayo 'yon kasi parehas kayo ng birthday AY?? EME HASHAHSHAHSA) Pero you know, I never experience that with you guys and within the 2 years of friendship that we shared. I always feel welcomed and accepted with the both of you dahil hindi ko nararamdaman na kailangan ko maging ibang tao o magpanggap para maging kaibigan ni'yo.</p>
 
-      <p>Maraming salamat sa walang sawang pakikinig, pagtanggap, pag-iintindi, at pagsuporta sa akin kahit ano man trip ko sa buhay. 
-        Alam ko namang hindi ako perpektong kaibigan at tao, pero maraming salamat kasi hindi ni'yo rason 'yon para iwan ako. Alam ko 
-        din na hindi na tayo araw-araw nag-uusap at nagkikita, pero whenever we do, parang walang nagbabago sa dynamic natin HAHSHAHSAH
-        NAPAKA EWAN P DIN NG MGA INSIDE JOKE NATIN JUSKO PO. AHSHAHSHAHS And I selfishly pray that it stays that way. Sana pagpalain
-        ako to keep both of you by my side as we grow up because I am so proud of the people you guys are and the people you're becoming. 
-      </p>
+      <p>Maraming salamat sa walang sawang pakikinig, pagtanggap, pag-iintindi, at pagsuporta sa akin kahit ano man trip ko sa buhay. Alam ko namang hindi ako perpektong kaibigan at tao, pero maraming salamat kasi hindi ni'yo rason 'yon para iwan ako. Alam ko din na hindi na tayo araw-araw nag-uusap at nagkikita, pero whenever we do, parang walang nagbabago sa dynamic natin HAHSHAHSAH NAPAKA EWAN P DIN NG MGA INSIDE JOKE NATIN JUSKO PO. AHSHAHSHAHS And I selfishly pray that it stays that way. Sana pagpalain ako to keep both of you by my side as we grow up because I am so proud of the people you guys are and the people you're becoming.</p>
 
-      <p>Yung mga random updates ni'yo sa gc may it be achievements or random shit lang, it's so assuring to think na naiisip pa din
-        natin ang isa't isa tuwing may mabuting mangyayari. I want you both to know that I am here for you goiss! Lagi akong one call 
-        away and hinding-hindi kayo mapapalitan ng kahit si'no kahit ilan pa man ang binibigyan ko ng espasyo sa puso ko. You're both right
-        here, and you will stay here. Mahal na mahal ko kayo mga tol!! And as you enter your new age, I wish for good health for you guys
-        and more blessings to come. I hope you learn new things and leave whenever something no longer serves you. Every step of the way,
-        I'm here for you guys !! More birthdays to come, more taong pagttripan, more laughs, and memories for all of us. 
+      <p>Yung mga random updates ni'yo sa gc may it be achievements or random shit lang, it's so assuring to think na naiisip pa din natin ang isa't isa tuwing may mabuting mangyayari. I want you both to know that I am here for you goiss! Lagi akong one call away and hinding-hindi kayo mapapalitan ng kahit si'no kahit ilan pa man ang binibigyan ko ng espasyo sa puso ko. You're both right here, and you will stay here. Mahal na mahal ko kayo mga tol!! And as you enter your new age, I wish for good health for you guys and more blessings to come. I hope you learn new things and leave whenever something no longer serves you. Every step of the way, I'm here for you guys !! More birthdays to come, more taong pagttripan, more laughs, and memories for all of us. Happiest Birthday, mga tol. Mahal na mahal ko kayo!!</p>
 
-        Happiest Birthday, mga tol. Mahal na mahal ko kayo!! 
-      </p>
       <div class="signature">
         Always and Forever Yours,<br>
         Athena
@@ -897,87 +898,120 @@ function startMusic() {
   }
 }
 
-startMusic();
-
-["click", "touchstart", "keydown"].forEach(event => {
-  document.addEventListener(event, startMusic, { once: true });
-});
-
-music.addEventListener("ended", () => {
-  music.currentTime = 0;
-  music.play().catch(() => {});
-});
+document.addEventListener("click", startMusic, { once: true });
 
 const keys = document.querySelectorAll(".key");
 const dots = document.querySelectorAll(".dot");
 const hint = document.getElementById("hint");
+const passwordScreen = document.getElementById("passwordScreen");
+const loadingScreen = document.getElementById("loadingScreen");
+const loadingVideo = document.getElementById("loadingVideo");
 
 let input = "";
 let isChecking = false;
+let birthdayStarted = false;
+let passwordUnlocked = false;
 
 const correctCode = "1227";
 
-keys.forEach(key => {
-  key.addEventListener("click", () => {
+function resetKeypad() {
+  input = "";
 
-    if (isChecking || input.length >= 4) return;
-
-    input += key.textContent;
-
-    dots[input.length - 1].textContent = "🎂";
-    dots[input.length - 1].classList.add("filled");
-
-    if (input.length === 4) {
-
-      isChecking = true;
-
-      setTimeout(() => {
-
-        if (input === correctCode) {
-
-          document.getElementById("passwordScreen").style.display = "none";
-          clearInterval(decorationInterval);
-
-          const loadingScreen = document.getElementById("loadingScreen");
-          const loadingVideo = document.getElementById("loadingVideo");
-
-          loadingScreen.style.display = "flex";
-          loadingVideo.currentTime = 0;
-
-          loadingVideo.play().catch(() => {
-            showBirthdayScreen();
-          });
-
-        } else {
-
-          hint.textContent = "Hmm... that's not quite right. Try your birthday :)";
-          hint.style.display = "block";
-
-          setTimeout(() => {
-
-            input = "";
-
-            dots.forEach(dot => {
-              dot.textContent = "♡";
-              dot.classList.remove("filled");
-            });
-
-            isChecking = false;
-
-          }, 1500);
-
-        }
-
-      }, 300);
-
-    }
-
+  dots.forEach(dot => {
+    dot.textContent = "♡";
+    dot.classList.remove("filled");
   });
+
+  isChecking = false;
+}
+
+function unlockBirthday() {
+  if (passwordUnlocked) return;
+
+  passwordUnlocked = true;
+  isChecking = true;
+
+  clearInterval(decorationInterval);
+
+  passwordScreen.style.display = "none";
+  loadingScreen.style.display = "flex";
+
+  loadingVideo.currentTime = 0;
+
+  const videoPromise = loadingVideo.play();
+
+  if (videoPromise !== undefined) {
+    videoPromise.catch(() => {
+      showBirthdayScreen();
+    });
+  }
+
+  setTimeout(() => {
+    if (!birthdayStarted) {
+      showBirthdayScreen();
+    }
+  }, 15000);
+}
+
+function enterDigit(digit) {
+  if (passwordUnlocked || isChecking || input.length >= 4) return;
+
+  input += digit;
+
+  const currentDot = dots[input.length - 1];
+
+  currentDot.textContent = "🎂";
+  currentDot.classList.add("filled");
+
+  if (input.length === 4) {
+    isChecking = true;
+
+    setTimeout(() => {
+      if (input === correctCode) {
+        unlockBirthday();
+      } else {
+        hint.textContent = "Hmm... that's not quite right. Try your birthday :)";
+        hint.style.display = "block";
+
+        setTimeout(() => {
+          resetKeypad();
+        }, 1200);
+      }
+    }, 300);
+  }
+}
+
+keys.forEach(key => {
+  key.addEventListener("click", event => {
+    event.preventDefault();
+    enterDigit(key.textContent.trim());
+  });
+});
+
+document.addEventListener("keydown", event => {
+  if (passwordUnlocked || isChecking) return;
+
+  if (/^[0-9]$/.test(event.key)) {
+    enterDigit(event.key);
+  }
+
+  if (event.key === "Backspace" && input.length > 0) {
+    input = input.slice(0, -1);
+
+    dots.forEach((dot, index) => {
+      if (index >= input.length) {
+        dot.textContent = "♡";
+        dot.classList.remove("filled");
+      }
+    });
+  }
 });
 
 const decorations = ["🎈", "🎂", "🎁", "✦", "🧁", "⭐"];
 
 function createDecoration() {
+  if (passwordUnlocked) return;
+
   const decoration = document.createElement("div");
 
   decoration.className = "decoration";
@@ -993,10 +1027,6 @@ function createDecoration() {
 }
 
 const decorationInterval = setInterval(createDecoration, 700);
-
-const loadingVideo = document.getElementById("loadingVideo");
-
-let birthdayStarted = false;
 
 function typeText(element, text, speed, callback) {
   let index = 0;
@@ -1014,12 +1044,11 @@ function typeText(element, text, speed, callback) {
 }
 
 function showBirthdayScreen() {
-
   if (birthdayStarted) return;
 
   birthdayStarted = true;
 
-  document.getElementById("loadingScreen").style.display = "none";
+  loadingScreen.style.display = "none";
 
   const birthdayScreen = document.getElementById("birthdayScreen");
   birthdayScreen.style.display = "flex";
@@ -1037,23 +1066,14 @@ function showBirthdayScreen() {
   const blowButton = document.getElementById("blowButton");
 
   setTimeout(() => {
-
     typeText(wishText, "Make a Wish...", 130, () => {
-
       setTimeout(() => {
-
         typeText(instruction, "Blow out the candle (click it!!)", 55, () => {
-
           blowButton.classList.add("enabled");
-
         });
-
       }, 3500);
-
     });
-
   }, 2500);
-
 }
 
 loadingVideo.addEventListener("ended", showBirthdayScreen, { once: true });
@@ -1071,9 +1091,9 @@ const sealButton = document.getElementById("sealButton");
 let candleBlown = false;
 let letterOpened = false;
 let fallingInterval = null;
+let balloonInterval = null;
 
 blowButton.addEventListener("click", () => {
-
   if (candleBlown || !blowButton.classList.contains("enabled")) return;
 
   candleBlown = true;
@@ -1088,13 +1108,11 @@ blowButton.addEventListener("click", () => {
   document.getElementById("candleWrapper").style.animation = "none";
 
   setTimeout(() => {
-
     typeText(
       document.getElementById("afterMessage"),
       "May all your wishes come true, my triangle :)",
       65,
       () => {
-
         setTimeout(() => {
           birthdayContent.classList.add("fade-out");
         }, 1800);
@@ -1102,12 +1120,9 @@ blowButton.addEventListener("click", () => {
         setTimeout(() => {
           envelopeScene.classList.add("show");
         }, 3000);
-
       }
     );
-
   }, 450);
-
 });
 
 const birthdayElements = ["🎈", "🎂", "🎁", "✦", "🧁", "⭐"];
@@ -1121,7 +1136,6 @@ const balloonColors = [
 ];
 
 function createFallingBirthdayElement() {
-
   const element = document.createElement("div");
 
   element.className = "falling-birthday";
@@ -1140,7 +1154,6 @@ function createFallingBirthdayElement() {
 }
 
 function createFloatingBalloon() {
-
   const balloon = document.createElement("div");
   const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
   const duration = Math.random() * 7 + 17;
@@ -1160,7 +1173,6 @@ function createFloatingBalloon() {
 }
 
 sealButton.addEventListener("click", () => {
-
   if (letterOpened) return;
 
   letterOpened = true;
@@ -1169,14 +1181,15 @@ sealButton.addEventListener("click", () => {
   envelopeScene.classList.add("opened");
 
   fallingInterval = setInterval(createFallingBirthdayElement, 450);
-  const balloonInterval = setInterval(createFloatingBalloon, 2600);
+  balloonInterval = setInterval(createFloatingBalloon, 2600);
 
   setTimeout(() => {
     clearInterval(fallingInterval);
     clearInterval(balloonInterval);
-    fallingInterval = null;
-  }, 20000);
 
+    fallingInterval = null;
+    balloonInterval = null;
+  }, 20000);
 });
 </script>
 
